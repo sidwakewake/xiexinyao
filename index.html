@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>吠陀星盘 - 谢鑫垚 Vedic Birth Chart</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #0a0a1a;
+    color: #e8e0d4;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  
+  .header::before {
+    content: '🕉';
+    font-size: 32px;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+  
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #d4a54a;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  
+  .header h2 {
+    font-size: 20px;
+    font-weight: 300;
+    color: #b8a88a;
+    margin-bottom: 16px;
+  }
+  
+  .birth-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 13px;
+    color: #8a7e6e;
+    flex-wrap: wrap;
+  }
+  
+  .birth-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .chart-section { margin-bottom: 50px; }
+  
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: #d4a54a;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+  
+  .chart-wrapper { display: flex; justify-content: center; }
+  
+  .south-indian-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    width: 560px;
+    height: 560px;
+    border: 2px solid #d4a54a;
+    background: linear-gradient(135deg, #0f0f25 0%, #1a1a35 100%);
+    position: relative;
+  }
+  
+  .house {
+    border: 1px solid rgba(212, 165, 74, 0.3);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+  
+  .house:hover { background: rgba(212, 165, 74, 0.05); }
+  
+  .house-sign {
+    font-size: 11px;
+    color: #7a6e5e;
+    position: absolute;
+    top: 4px;
+    left: 6px;
+  }
+  
+  .house-num {
+    font-size: 10px;
+    color: rgba(212, 165, 74, 0.4);
+    position: absolute;
+    top: 4px;
+    right: 6px;
+  }
+  
+  .house-center {
+    display: none;
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    border: 2px solid rgba(212, 165, 74, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d0d20 0%, #15152e 100%);
+    z-index: 2;
+  }
+  
+  .center-label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #d4a54a;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  
+  .center-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e8e0d4;
+    margin-bottom: 2px;
+  }
+  
+  .center-sub {
+    font-size: 11px;
+    color: #8a7e6e;
+  }
+  
+  .planet-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2px 0;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  .planet-symbol {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .planet-name { font-size: 12px; }
+  .planet-retro { font-size: 9px; color: #e06060; font-weight: 600; }
+  
+  .p-sun { background: #d4a54a33; color: #d4a54a; border: 1px solid #d4a54a55; }
+  .p-moon { background: #c0c0c033; color: #d4d4d4; border: 1px solid #c0c0c055; }
+  .p-mars { background: #e0606033; color: #e06060; border: 1px solid #e0606055; }
+  .p-mercury { background: #60b06033; color: #60b060; border: 1px solid #60b06055; }
+  .p-jupiter { background: #e0a04033; color: #e0a040; border: 1px solid #e0a04055; }
+  .p-venus { background: #e080c033; color: #e080c0; border: 1px solid #e080c055; }
+  .p-saturn { background: #6080c033; color: #6080c0; border: 1px solid #6080c055; }
+  .p-rahu { background: #80808033; color: #a0a0a0; border: 1px solid #80808055; }
+  .p-ketu { background: #80808033; color: #a0a0a0; border: 1px solid #80808055; }
+  .p-lagna { background: #d4a54a22; color: #d4a54a; border: 1px dashed #d4a54a55; }
+  
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+  
+  .summary-card {
+    background: linear-gradient(135deg, #12122a, #1a1a38);
+    border: 1px solid rgba(212, 165, 74, 0.2);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  
+  .summary-card .label {
+    font-size: 12px;
+    color: #8a7e6e;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  
+  .summary-card .value {
+    font-size: 20px;
+    font-weight: 600;
+    color: #d4a54a;
+    margin-bottom: 4px;
+  }
+  
+  .summary-card .sub {
+    font-size: 12px;
+    color: #b8a88a;
+  }
+  
+  .dasha-section { margin-bottom: 50px; }
+  
+  .dasha-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .dasha-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #12122a, #1a1a38);
+    border: 1px solid rgba(212, 165, 74, 0.1);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .dasha-bar.current {
+    border-color: rgba(212, 165, 74, 0.5);
+    background: linear-gradient(90deg, #1a1a35, #252540);
+  }
+  
+  .dasha-bar.current::before {
+    content: '当前';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: #d4a54a;
+    background: rgba(212, 165, 74, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  
+  .dasha-bar.past { opacity: 0.5; }
+  
+  .dasha-planet { width: 36px; font-size: 13px; font-weight: 600; color: #d4a54a; }
+  .dasha-cn { width: 40px; font-size: 12px; color: #b8a88a; }
+  .dasha-dates { font-size: 12px; color: #8a7e6e; flex: 1; }
+  .dasha-years { font-size: 12px; color: #6a6050; width: 50px; text-align: right; }
+  
+  .yoga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+  
+  .yoga-card {
+    background: linear-gradient(135deg, #12122a, #1a1a38);
+    border: 1px solid rgba(212, 165, 74, 0.15);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  
+  .yoga-card.positive { border-left: 3px solid #60b060; }
+  .yoga-card.caution { border-left: 3px solid #e06060; }
+  .yoga-card.neutral { border-left: 3px solid #d4a54a; }
+  
+  .yoga-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: #d4a54a;
+    margin-bottom: 4px;
+  }
+  
+  .yoga-cn { font-size: 13px; color: #b8a88a; margin-bottom: 10px; }
+  .yoga-desc { font-size: 13px; line-height: 1.7; color: #a09888; }
+  
+  .planet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+  }
+  
+  .planet-table th {
+    font-size: 11px;
+    color: #8a7e6e;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(212, 165, 74, 0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  .planet-table td {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(212, 165, 74, 0.08);
+    color: #c8bca8;
+  }
+  
+  .planet-table tr:hover td { background: rgba(212, 165, 74, 0.03); }
+  
+  .dignity-tag { font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  .dignity-own { background: rgba(96, 176, 96, 0.15); color: #60b060; }
+  .dignity-deb { background: rgba(224, 96, 96, 0.15); color: #e06060; }
+  .dignity-normal { background: rgba(128, 128, 128, 0.15); color: #808080; }
+  
+  .interp-section { margin-bottom: 50px; }
+  
+  .interp-block {
+    background: linear-gradient(135deg, #12122a, #1a1a38);
+    border: 1px solid rgba(212, 165, 74, 0.12);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  
+  .interp-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: #d4a54a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .interp-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #b0a494;
+  }
+  
+  .interp-text strong { color: #d4c8b0; font-weight: 500; }
+  .highlight { color: #d4a54a; font-weight: 500; }
+  
+  .footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid rgba(212, 165, 74, 0.1);
+    font-size: 11px;
+    color: #5a5040;
+    line-height: 1.8;
+  }
+  
+  @media (max-width: 768px) {
+    .south-indian-chart { width: 100%; height: auto; aspect-ratio: 1; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .birth-info { flex-direction: column; align-items: center; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Janma Kundali</h1>
+    <h2>谢鑫垚 · 吠陀出生星盘</h2>
+    <div class="birth-info">
+      <span>📅 1996年6月2日 03:20 CST</span>
+      <span>📍 陕西省安康市紫阳县焕古镇 (32.60°N, 108.45°E)</span>
+      <span>🕉 Lahiri Ayanamsa 23°48'</span>
+    </div>
+  </div>
+
+  <!-- Three Key Signs -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="label">上升星座 LAGNA</div>
+      <div class="value">♈ 白羊座</div>
+      <div class="sub">Mesha · Ashwini Pada 2 · 4°09'</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">月亮星座 RASHI</div>
+      <div class="value">♏ 天蝎座</div>
+      <div class="sub">Vrischika · Jyeshtha Pada 1 · 16°55'</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">太阳星座 SUN SIGN</div>
+      <div class="value">♉ 金牛座</div>
+      <div class="sub">Vrishabha · Rohini Pada 3 · 17°44'</div>
+    </div>
+  </div>
+
+  <!-- South Indian Chart -->
+  <div class="chart-section">
+    <div class="section-title">RASHI CHART · D1 主星盘</div>
+    <div class="chart-wrapper">
+      <div class="south-indian-chart">
+        <!-- Row 1: Pisces(H12), Aries(H1), Taurus(H2), Gemini(H3) -->
+        <!-- H12: Pisces -->
+        <div class="house">
+          <span class="house-sign">双鱼 Mee</span>
+          <span class="house-num">12宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-saturn">♄</span>
+            <span class="planet-name">土星 11°47'</span>
+          </div>
+          <div class="planet-item">
+            <span class="planet-symbol p-ketu">☋</span>
+            <span class="planet-name">计都 20°32'</span>
+            <span class="planet-retro">R</span>
+          </div>
+        </div>
+        <!-- H1: Aries (Lagna) -->
+        <div class="house" style="background: rgba(212,165,74,0.05);">
+          <span class="house-sign" style="color:#d4a54a;">白羊 Mes ✦</span>
+          <span class="house-num" style="color:#d4a54a;">1宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-lagna">As</span>
+            <span class="planet-name">Lagna 4°09'</span>
+          </div>
+          <div class="planet-item">
+            <span class="planet-symbol p-mars">♂</span>
+            <span class="planet-name">火星 28°24'</span>
+          </div>
+          <div class="planet-item">
+            <span class="planet-symbol p-mercury">☿</span>
+            <span class="planet-name">水星 26°46'</span>
+          </div>
+        </div>
+        <!-- H2: Taurus -->
+        <div class="house">
+          <span class="house-sign">金牛 Vri</span>
+          <span class="house-num">2宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-sun">☉</span>
+            <span class="planet-name">太阳 17°44'</span>
+          </div>
+        </div>
+        <!-- H3: Gemini -->
+        <div class="house">
+          <span class="house-sign">双子 Mit</span>
+          <span class="house-num">3宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-venus">♀</span>
+            <span class="planet-name">金星 1°21'</span>
+            <span class="planet-retro">R</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Aquarius(H11), [center], Cancer(H4) -->
+        <div class="house">
+          <span class="house-sign">水瓶 Kum</span>
+          <span class="house-num">11宫</span>
+        </div>
+        <!-- Center -->
+        <div class="house-center">
+          <div class="center-label">JANMA KUNDALI</div>
+          <div class="center-name">谢鑫垚</div>
+          <div class="center-sub">1996.06.02 · 紫阳焕古</div>
+          <div class="center-sub" style="margin-top:8px; font-size:10px; color:#6a6050;">
+            Mesha Lagna<br>
+            Vrischika Rashi<br>
+            Jyeshtha Nakshatra
+          </div>
+        </div>
+        <!-- H4: Cancer -->
+        <div class="house">
+          <span class="house-sign">巨蟹 Kar</span>
+          <span class="house-num">4宫</span>
+        </div>
+
+        <!-- Row 3: Capricorn(H10), [center], Leo(H5) -->
+        <div class="house">
+          <span class="house-sign">摩羯 Mak</span>
+          <span class="house-num">10宫</span>
+        </div>
+        <!-- H5: Leo -->
+        <div class="house">
+          <span class="house-sign">狮子 Sim</span>
+          <span class="house-num">5宫</span>
+        </div>
+
+        <!-- Row 4: Sagittarius(H9), Scorpio(H8), Libra(H7), Virgo(H6) -->
+        <div class="house">
+          <span class="house-sign">射手 Dha</span>
+          <span class="house-num">9宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-jupiter">♃</span>
+            <span class="planet-name">木星 22°38'</span>
+            <span class="planet-retro">R</span>
+          </div>
+        </div>
+        <div class="house">
+          <span class="house-sign">天蝎 Vrs</span>
+          <span class="house-num">8宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-moon">☽</span>
+            <span class="planet-name">月亮 16°55'</span>
+          </div>
+        </div>
+        <div class="house">
+          <span class="house-sign">天秤 Tul</span>
+          <span class="house-num">7宫</span>
+        </div>
+        <div class="house">
+          <span class="house-sign">处女 Kan</span>
+          <span class="house-num">6宫</span>
+          <div class="planet-item">
+            <span class="planet-symbol p-rahu">☊</span>
+            <span class="planet-name">罗睺 20°32'</span>
+            <span class="planet-retro">R</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Planet Details Table -->
+  <div class="chart-section">
+    <div class="section-title">GRAHA STHITI · 九曜详情</div>
+    <table class="planet-table">
+      <tr>
+        <th>行星</th>
+        <th>梵文名</th>
+        <th>星座</th>
+        <th>度数</th>
+        <th>Nakshatra</th>
+        <th>Pada</th>
+        <th>宫位</th>
+        <th>品质</th>
+      </tr>
+      <tr>
+        <td>☉ 太阳</td>
+        <td>Surya</td>
+        <td>金牛座 Vrishabha</td>
+        <td>17°44'</td>
+        <td>Rohini 毕宿</td>
+        <td>3</td>
+        <td>2宫</td>
+        <td><span class="dignity-tag dignity-normal">正常</span></td>
+      </tr>
+      <tr>
+        <td>☽ 月亮</td>
+        <td>Chandra</td>
+        <td>天蝎座 Vrischika</td>
+        <td>16°55'</td>
+        <td>Jyeshtha 心宿</td>
+        <td>1</td>
+        <td>8宫</td>
+        <td><span class="dignity-tag dignity-deb">⬇️ 落陷</span></td>
+      </tr>
+      <tr>
+        <td>♂ 火星</td>
+        <td>Mangal</td>
+        <td>白羊座 Mesha</td>
+        <td>28°24'</td>
+        <td>Krittika 昴宿</td>
+        <td>1</td>
+        <td>1宫</td>
+        <td><span class="dignity-tag dignity-own">🏠 入庙</span></td>
+      </tr>
+      <tr>
+        <td>☿ 水星</td>
+        <td>Budha</td>
+        <td>白羊座 Mesha</td>
+        <td>26°46'</td>
+        <td>Krittika 昴宿</td>
+        <td>1</td>
+        <td>1宫</td>
+        <td><span class="dignity-tag dignity-normal">正常</span></td>
+      </tr>
+      <tr>
+        <td>♃ 木星</td>
+        <td>Guru</td>
+        <td>射手座 Dhanu</td>
+        <td>22°38' <span style="color:#e06060">R</span></td>
+        <td>P.Ashadha 箕宿</td>
+        <td>3</td>
+        <td>9宫</td>
+        <td><span class="dignity-tag dignity-own">🏠 入庙</span></td>
+      </tr>
+      <tr>
+        <td>♀ 金星</td>
+        <td>Shukra</td>
+        <td>双子座 Mithuna</td>
+        <td>1°21' <span style="color:#e06060">R</span></td>
+        <td>Mrigashira 参宿</td>
+        <td>3</td>
+        <td>3宫</td>
+        <td><span class="dignity-tag dignity-normal">正常</span></td>
+      </tr>
+      <tr>
+        <td>♄ 土星</td>
+        <td>Shani</td>
+        <td>双鱼座 Meena</td>
+        <td>11°47'</td>
+        <td>U.Bhadrapada 室宿</td>
+        <td>3</td>
+        <td>12宫</td>
+        <td><span class="dignity-tag dignity-normal">正常</span></td>
+      </tr>
+      <tr>
+        <td>☊ 罗睺</td>
+        <td>Rahu</td>
+        <td>处女座 Kanya</td>
+        <td>20°32' <span style="color:#e06060">R</span></td>
+        <td>Hasta 轸宿</td>
+        <td>4</td>
+        <td>6宫</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>☋ 计都</td>
+        <td>Ketu</td>
+        <td>双鱼座 Meena</td>
+        <td>20°32' <span style="color:#e06060">R</span></td>
+        <td>Revati 壁宿</td>
+        <td>2</td>
+        <td>12宫</td>
+        <td>—</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Dasha Timeline -->
+  <div class="dasha-section">
+    <div class="section-title">VIMSHOTTARI DASHA · 大运周期</div>
+    <div class="dasha-timeline">
+      <div class="dasha-bar past">
+        <span class="dasha-planet">☿</span>
+        <span class="dasha-cn">水星</span>
+        <span class="dasha-dates">1996.06 → 2013.02</span>
+        <span class="dasha-years">16.7年</span>
+      </div>
+      <div class="dasha-bar past">
+        <span class="dasha-planet">☋</span>
+        <span class="dasha-cn">计都</span>
+        <span class="dasha-dates">2013.02 → 2020.02</span>
+        <span class="dasha-years">7年</span>
+      </div>
+      <div class="dasha-bar current">
+        <span class="dasha-planet">♀</span>
+        <span class="dasha-cn">金星</span>
+        <span class="dasha-dates">2020.02 → 2040.02</span>
+        <span class="dasha-years">20年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">☉</span>
+        <span class="dasha-cn">太阳</span>
+        <span class="dasha-dates">2040.02 → 2046.02</span>
+        <span class="dasha-years">6年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">☽</span>
+        <span class="dasha-cn">月亮</span>
+        <span class="dasha-dates">2046.02 → 2056.02</span>
+        <span class="dasha-years">10年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">♂</span>
+        <span class="dasha-cn">火星</span>
+        <span class="dasha-dates">2056.02 → 2063.02</span>
+        <span class="dasha-years">7年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">☊</span>
+        <span class="dasha-cn">罗睺</span>
+        <span class="dasha-dates">2063.02 → 2081.02</span>
+        <span class="dasha-years">18年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">♃</span>
+        <span class="dasha-cn">木星</span>
+        <span class="dasha-dates">2081.02 → 2097.02</span>
+        <span class="dasha-years">16年</span>
+      </div>
+      <div class="dasha-bar">
+        <span class="dasha-planet">♄</span>
+        <span class="dasha-cn">土星</span>
+        <span class="dasha-dates">2097.02 → 2116.02</span>
+        <span class="dasha-years">19年</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yogas -->
+  <div class="chart-section">
+    <div class="section-title">YOGAS · 组合格局</div>
+    <div class="yoga-grid">
+      <div class="yoga-card positive">
+        <div class="yoga-name">Ruchaka Yoga</div>
+        <div class="yoga-cn">英勇瑜伽 · Panch Mahapurusha 五大人格之一</div>
+        <div class="yoga-desc">
+          火星入庙（白羊座）且落入第1宫（角宫）。赋予强大的体魄、勇气、领导力和竞争中取胜的能力。天生具有果断和开拓精神，行动力极强。
+        </div>
+      </div>
+      <div class="yoga-card positive">
+        <div class="yoga-name">Jupiter in Own Sign in 9th House</div>
+        <div class="yoga-cn">木星入庙第9宫 · 最强福德配置</div>
+        <div class="yoga-desc">
+          木星在自己的星座射手座落入第9宫（福德宫/宗教宫），这是木星的"最佳位置"——自己的星座在自己掌管的宫位。赋予强大的好运、道德感、高等学识和精神成长。是贵人运和远方发展的吉兆。
+        </div>
+      </div>
+      <div class="yoga-card caution">
+        <div class="yoga-name">Debilitated Moon in 8th House</div>
+        <div class="yoga-cn">月亮落陷第8宫 · 情感深度与挑战</div>
+        <div class="yoga-desc">
+          月亮在天蝎座落陷且位于第8宫，情感波动较大，内心容易有不安全感。但Jyeshtha Nakshatra赋予极强的直觉和洞察力——能看到表面之下的真相。这是一个需要内在修炼的配置，经历过情感风暴后会获得深层智慧。
+        </div>
+      </div>
+      <div class="yoga-card caution">
+        <div class="yoga-name">Mangal Dosha</div>
+        <div class="yoga-cn">火星缺陷 · Kuja Dosha</div>
+        <div class="yoga-desc">
+          火星落入第1宫。传统上认为影响婚姻关系，可能带来伴侣个性强烈或早期关系波折。但火星入庙的强大力量提供了自我修正能力，需要找到同样独立强势的伴侣。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interpretation -->
+  <div class="interp-section">
+    <div class="section-title">INTERPRETATION · 综合解读</div>
+
+    <div class="interp-block">
+      <div class="interp-title">⬆️ 核心人格 · 白羊座上升 + 火星水星合相1宫</div>
+      <div class="interp-text">
+        白羊座上升赋予鑫垚<strong>先锋者和行动派</strong>的基本人格。火星作为命主星回到白羊座入庙，同时与水星合相——这是一个<strong>思维敏捷且行动果断</strong>的组合。火星给予力量和勇气，水星给予分析能力和沟通技巧，两者合在一起意味着他做决定快、执行力强，而且能用逻辑来支撑自己的行动。Krittika Nakshatra（昴宿）赋予"切割"和"净化"的能力——善于去伪存真、直击问题核心。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">🌙 内在世界 · 月亮天蝎座落陷8宫 (Jyeshtha)</div>
+      <div class="interp-text">
+        这是鑫垚星盘中最具深度也最具挑战性的配置。月亮在天蝎座落陷，落入第8宫（变化、秘密、深层转化的宫位），意味着<strong>情感世界极度深沉</strong>——他不是那种表面化的人，感受很强烈但不轻易表露。Jyeshtha（心宿）是所有Nakshatra中"最年长"的，赋予他一种超越年龄的成熟感和保护者气质。他可能从小就经历过一些让他早熟的事情，但也因此获得了<strong>超常的直觉和心理洞察力</strong>。这个配置的人一旦信任某人，会极度忠诚；但如果被背叛，很难原谅。情感上需要学习"放手"。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">🔮 最强福星 · 木星入庙射手座9宫</div>
+      <div class="interp-text">
+        这是鑫垚星盘中<strong>最吉祥的配置</strong>。木星在自己的星座射手座，落入自己自然掌管的第9宫——这相当于"回到自己的王座上"。第9宫代表运气、信仰、高等教育、远方和导师。木星在这里意味着他<strong>天生有贵人运</strong>，总会在关键时刻遇到帮助他的人。他对哲学、宗教或更高层次的知识有天然的亲和力。虽然木星逆行，这反而说明他的智慧更多来自内在反思而非外部灌输——他不会盲目相信权威，而是通过自己的经历来构建人生哲学。远方（离开家乡）对他有利。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">☉ 财富与表达 · 太阳金牛座2宫 (Rohini)</div>
+      <div class="interp-text">
+        太阳在金牛座第2宫，这是一个<strong>稳定型财富积累</strong>的配置。第2宫管财富、家庭价值观和言语，金牛座是最物质导向的星座。他对金钱和物质安全有清醒的认识，不会挥霍无度。Rohini Nakshatra（毕宿）是所有Nakshatra中<strong>最具创造力和吸引力</strong>的——月亮最喜欢的位置。太阳在这里赋予他通过稳定、有品质的方式表达自我并积累财富的能力。他说话可能不多，但一旦开口，往往有分量。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">♀ 沟通与审美 · 金星逆行双子座3宫</div>
+      <div class="interp-text">
+        金星落入第3宫双子座，掌管沟通、技能和手艺。金星逆行在出生盘中说明他在<strong>感情表达上比较内敛</strong>——内心可能有很多温柔的想法，但不太善于直接说出来。在人际关系中可能给人一种"若即若离"的感觉。金星是第2宫（财富）和第7宫（伴侣）的主星，逆行意味着这两个领域需要更多耐心，但最终结果不会差——只是来得比别人晚一些。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">♄ 12宫 · 土星与计都合相双鱼座</div>
+      <div class="interp-text">
+        土星和计都同在第12宫（双鱼座），这是一个<strong>灵性和内在修行</strong>的配置。第12宫代表隐秘、海外、损失和解脱。土星在这里可能带来一些隐性的压力或孤独感，但也赋予了深层的精神力量。计都在12宫是"解脱"的经典配置——暗示前世在灵性修行上有积累。实际生活中，这可能表现为他偶尔需要独处的空间来充电，以及对物质世界之外的事物（如哲学、冥想、占星）有天然兴趣。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">☊ 罗睺6宫处女座 · 服务与竞争</div>
+      <div class="interp-text">
+        罗睺在第6宫处女座是一个<strong>非常有利的位置</strong>。6宫是"敌人宫"，罗睺在这里意味着他天生能<strong>战胜竞争对手和困难</strong>。在工作中，他善于处理复杂问题和细节，能在竞争激烈的环境中脱颖而出。Hasta Nakshatra（轸宿）赋予灵巧的双手和精细的技艺——适合需要精确操作的工作。这个配置也有利于健康方面战胜疾病。
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">♀ 当前大运 · 金星 Mahadasha (2020-2040)</div>
+      <div class="interp-text">
+        鑫垚目前正处于<strong>金星大运</strong>的早中期，这个周期从2020年开始持续到2040年。金星在他的星盘中掌管第2宫（财富）和第7宫（婚姻/伴侣），落在3宫双子座且逆行。这20年的核心主题是：<strong>人际关系的建立和深化、通过技能和沟通来积累财富、以及在感情中学习平衡</strong>。金星逆行意味着这些领域的进展可能不是线性的——有时前进有时回退，但最终会到达一个好的位置。2020-2023年的金星-金星子运可能感觉进展缓慢，但从2023年开始子运换入其他行星后，节奏会逐渐加快。
+      </div>
+    </div>
+  </div>
+
+  <!-- Highlight Box -->
+  <div class="interp-block" style="border: 1px solid rgba(96,176,96,0.3); background: linear-gradient(135deg, #0f1a0f, #151f2a);">
+    <div class="interp-title" style="color: #60b060;">✨ 星盘亮点 · 火与智慧的结合</div>
+    <div class="interp-text">
+      鑫垚的星盘呈现出一个鲜明的<strong>"外刚内深"</strong>的格局。白羊座上升加火星入庙在命宫，给予他强大的行动力和不服输的精神；而月亮落陷天蝎8宫则赋予了极其深沉的内在世界和超常的洞察力。这两极之间的张力就是他人格的核心动力。木星入庙9宫是他最大的守护力量——<span class="highlight">无论遇到什么困难，总会在关键时刻有贵人相助或柳暗花明</span>。罗睺6宫赋予战胜敌人的能力，太阳2宫带来稳定的财富基础。需要注意的是月亮落陷带来的情感波动——学会不压抑感受、找到健康的情感出口是他一生的功课。
+    </div>
+  </div>
+
+  <div class="footer">
+    使用 Swiss Ephemeris (Lahiri Ayanamsa) · 整宫制 (Whole Sign Houses) 计算<br>
+    吠陀占星仅供参考，人生选择的主动权始终在你手中 🕉
+  </div>
+
+</div>
+</body>
+</html>
